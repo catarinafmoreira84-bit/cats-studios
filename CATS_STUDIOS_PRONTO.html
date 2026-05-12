@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cats Studios - Design Psico Digital. Agência de design estratégico que combina psicologia do consumidor, design visual e marketing digital.">
+    <meta name="keywords" content="design, marketing digital, branding, identidade visual, design estratégico">
+    <meta name="author" content="Catarina Furtado">
+    <meta name="theme-color" content="#1b2a5e">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Cats Studios | Design Psico Digital">
+    <meta property="og:description" content="Agência de design estratégico que transforma marcas através de psicologia do consumidor.">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <title>Cats Studios | Design Psico Digital</title>
+    
+    <style>
+        :root {
+            --primary: #1b2a5e;
+            --accent: #e8a820;
+            --danger: #cc2233;
+            --light: #f5f0e8;
+            --dark: #0a0e27;
+            --dark-secondary: #111827;
+            --text-light: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.7);
+            --border-color: rgba(232, 168, 32, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 50%, rgba(232, 168, 32, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(204, 34, 51, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .logo-paw {
+            width: 35px;
+            height: 35px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.3s;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-accent {
+            background: linear-gradient(135deg, var(--accent), #f0a500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #f0a500);
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(232, 168, 32, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(232, 168, 32, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-social {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            padding: 0;
+            font-size: 24px;
+        }
+
+        .hero-images {
+            flex: 1;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 250px;
+            height: 350px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            background: rgba(232, 168, 32, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+        }
+
+        section {
+            padding: 120px 40px;
+            position: relative;
+        }
+
+        section:nth-child(even) {
+            background: linear-gradient(180deg, rgba(232, 168, 32, 0.05) 0%, transparent 100%);
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 52px;
+            font-weight: 900;
+            color: var(--text-light);
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--danger));
+            border-radius: 2px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .portfolio-item {
+            background: rgba(45, 63, 125, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(232, 168, 32, 0.15);
+            background: rgba(45, 63, 125, 0.3);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(232, 168, 32, 0.1), rgba(204, 34, 51, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .portfolio-content {
+            padding: 24px;
+        }
+
+        .portfolio-content h3 {
+            color: var(--accent);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-content p {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            align-items: center;
+        }
+
+        .client-card {
+            background: rgba(27, 42, 94, 0.3);
+            border: 1px solid var(--border-color);
+            padding: 40px 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .client-card:hover {
+            background: rgba(27, 42, 94, 0.5);
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .client-logo {
+            font-size: 48px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(232, 168, 32, 0.1), rgba(204, 34, 51, 0.05));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .client-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .client-niche {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: rgba(45, 63, 125, 0.2);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--accent);
+            background: rgba(45, 63, 125, 0.3);
+        }
+
+        .testimonial-rating {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .testimonial-text {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--danger));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .author-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .author-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, rgba(232, 168, 32, 0.08) 0%, rgba(204, 34, 51, 0.05) 100%);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 60px;
+            align-items: start;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(232, 168, 32, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            color: var(--accent);
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .contact-details p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .contact-details a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-details a:hover {
+            color: #f0a500;
+        }
+
+        .contact-form {
+            background: rgba(27, 42, 94, 0.3);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        footer {
+            background: rgba(17, 24, 39, 0.8);
+            border-top: 1px solid var(--border-color);
+            padding: 60px 40px 30px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            background: rgba(232, 168, 32, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#home" class="logo">
+            <div class="logo-paw">🐾</div>
+            CATS STUDIOS
+        </a>
+        <nav>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#clientes">Clientes</a>
+            <a href="#feedback">Feedback</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <div class="social-buttons">
+            <a href="https://instagram.com/acatarinadesigner" target="_blank" class="social-btn" title="Instagram">📷</a>
+            <a href="https://wa.me/5569999999999" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>Design que <span class="hero-accent">psicanalisa</span> e transforma</h1>
+                <p>Combinamos estratégia visual, psicologia do consumidor e execução técnica impecável para criar marcas memoráveis que geram resultados reais.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('contato').scrollIntoView({behavior: 'smooth'})">Começar Agora</button>
+                    <a href="https://wa.me/5569999999999" target="_blank" class="btn btn-social">💬</a>
+                    <a href="https://instagram.com/acatarinadesigner" target="_blank" class="btn btn-social">📷</a>
+                </div>
+            </div>
+            <div class="hero-images">
+                <div class="hero-image-container">🎨</div>
+                <div class="hero-image-container">👩‍🎨</div>
+            </div>
+        </section>
+
+        <section class="portfolio" id="portfolio">
+            <div class="section-container">
+                <h2 class="section-title">Portfolio</h2>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">🎨</div>
+                        <div class="portfolio-content">
+                            <h3>Identidade Visual</h3>
+                            <p>Logo, paleta, tipografia e guia de estilo que refletem a essência da marca.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">📱</div>
+                        <div class="portfolio-content">
+                            <h3>Design Digital</h3>
+                            <p>Interfaces, websites e aplicações com foco em conversão.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">📸</div>
+                        <div class="portfolio-content">
+                            <h3>Conteúdo Visual</h3>
+                            <p>Posts, vídeos e materiais que geram engajamento.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">👕</div>
+                        <div class="portfolio-content">
+                            <h3>Branded Apparel</h3>
+                            <p>Hoodies, camisetas e vestuário com design estratégico.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">🤖</div>
+                        <div class="portfolio-content">
+                            <h3>Geração IA</h3>
+                            <p>Imagens geradas com IA mantendo 100% fidelidade visual.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-image">💼</div>
+                        <div class="portfolio-content">
+                            <h3>Consultoria</h3>
+                            <p>Auditorias, reposicionamento e otimização estratégica.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="clients" id="clientes">
+            <div class="section-container">
+                <h2 class="section-title">Nossos Clientes</h2>
+                <div class="clients-grid">
+                    <div class="client-card">
+                        <div class="client-logo">🥋</div>
+                        <div class="client-name">Academia MMA</div>
+                        <div class="client-niche">Combat Sports</div>
+                    </div>
+                    <div class="client-card">
+                        <div class="client-logo">🎮</div>
+                        <div class="client-name">Gaming Studio</div>
+                        <div class="client-niche">Gaming</div>
+                    </div>
+                    <div class="client-card">
+                        <div class="client-logo">👕</div>
+                        <div class="client-name">Streetwear Brand</div>
+                        <div class="client-niche">Urban Fashion</div>
+                    </div>
+                    <div class="client-card">
+                        <div class="client-logo">🌾</div>
+                        <div class="client-name">Agro Company</div>
+                        <div class="client-niche">Rural & Agro</div>
+                    </div>
+                    <div class="client-card">
+                        <div class="client-logo">✝️</div>
+                        <div class="client-name">Ministério Gospel</div>
+                        <div class="client-niche">Religious</div>
+                    </div>
+                    <div class="client-card">
+                        <div class="client-logo">🍔</div>
+                        <div class="client-name">Restaurante</div>
+                        <div class="client-niche">Food & Beverage</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials" id="feedback">
+            <div class="section-container">
+                <h2 class="section-title">O que Nossos Clientes Dizem</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Catarina transformou completamente a identidade da nossa academia. Os resultados foram imediatos em engajamento e conversão."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MC</div>
+                            <div class="author-info">
+                                <h4>Marco Cavalcanti</h4>
+                                <p>Academia de MMA</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"O trabalho com IA é impecável. As imagens mantêm fidelidade perfeita e o design é absolutamente profissional."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">GA</div>
+                            <div class="author-info">
+                                <h4>Gabriel Almeida</h4>
+                                <p>Gaming Studio</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Não é apenas design bonito. Catarina entende psicologia do consumidor. Nossas vendas explodiram após a rebranding."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">BR</div>
+                            <div class="author-info">
+                                <h4>Bruno Rodrigues</h4>
+                                <p>Streetwear Brand</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Profissional excepcional. Entrega no prazo, ouve feedback e cria soluções que realmente funcionam. Recomendo!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JS</div>
+                            <div class="author-info">
+                                <h4>Juliana Santos</h4>
+                                <p>Consultoria Digital</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contato">
+            <div class="section-container">
+                <h2 class="section-title">Entre em Contato</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div class="contact-details">
+                                <h3>E-mail</h3>
+                                <p>Respondo em até 2 horas</p>
+                                <a href="mailto:contato@catsstudios.com.br">contato@catsstudios.com.br</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">💬</div>
+                            <div class="contact-details">
+                                <h3>WhatsApp</h3>
+                                <p>Disponível 24/7</p>
+                                <a href="https://wa.me/5569999999999" target="_blank">(69) 99999-9999</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📸</div>
+                            <div class="contact-details">
+                                <h3>Instagram</h3>
+                                <p>Acompanhe nossos projetos</p>
+                                <a href="https://instagram.com/acatarinadesigner" target="_blank">@acatarinadesigner</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-details">
+                                <h3>Localização</h3>
+                                <p>Baseado em Cacoal, Rondônia</p>
+                                <p>Atendimento nacional e internacional</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" onsubmit="return handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Seu Nome *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company">Empresa/Projeto</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Mensagem *</label>
+                            <textarea id="message" name="message" required placeholder="Conte sobre seu projeto..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-social">
+            <a href="https://instagram.com/acatarinadesigner" target="_blank">📷</a>
+            <a href="https://instagram.com/cats.studiosdesign" target="_blank">🎨</a>
+            <a href="https://wa.me/5569999999999" target="_blank">💬</a>
+        </div>
+        <p>&copy; 2026 Cats Studios | Design Psico Digital | Todos os direitos reservados</p>
+        <p style="margin-top: 10px; font-size: 12px;">Feito com 🐾 e muita criatividade</p>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const company = document.getElementById('company').value || 'Não informado';
+            const message = document.getElementById('message').value;
+
+            const text = `Olá Catarina! 👋\n\n*Nome:* ${name}\n*E-mail:* ${email}\n*Empresa:* ${company}\n\n*Mensagem:*\n${message}`;
+            
+            const encodedText = encodeURIComponent(text);
+            const whatsappUrl = `https://wa.me/5569999999999?text=${encodedText}`;
+            
+            window.open(whatsappUrl, '_blank');
+            e.target.reset();
+            
+            return false;
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Console message
+        console.log('%c🐾 Cats Studios v1.0.0', 'color: #e8a820; font-size: 16px; font-weight: bold;');
+        console.log('%cDesign Psico Digital - Feito com ❤️ por Claude', 'color: #cc2233; font-size: 12px;');
+    </script>
+</body>
+</html>

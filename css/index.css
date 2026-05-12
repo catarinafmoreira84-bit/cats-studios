@@ -1,0 +1,14 @@
+/**
+ * CATS STUDIOS - CSS Index
+ * Arquivo que importa todos os estilos do projeto
+ * Manter esta ordem para evitar conflitos de cascata
+ */
+
+/* 1. Reset e Variáveis */
+@import url('./base.css');
+
+/* 2. Componentes Reutilizáveis */
+@import url('./components.css');
+
+/* 3. Layout e Estrutura */
+@import url('./layout.css');

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cats Studios - Design Psico Digital. Catarina Furtado, Creative Director. Identidade Visual, Estratégia de Marketing e Design Psicológico.">
+    <meta name="keywords" content="Design, Marketing, Identidade Visual, Branding, Design Psicológico">
+    <meta name="author" content="Cats Studios - Catarina Furtado">
+    <title>Cats Studios | Design Psico Digital | Catarina Furtado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --yellow: #E8A820;
+            --navy: #1B2A5E;
+            --red: #CC2233;
+            --off-white: #F5F0E8;
+            --dark: #111827;
+            --dark-bg: #0a0e27;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1f3a 100%);
+            color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: rgba(26, 31, 58, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-bottom: 2px solid var(--yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--yellow), var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        nav a {
+            color: var(--off-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--yellow);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--yellow), var(--red));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--yellow), #f2b705);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.8rem;
+            color: var(--red);
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: rgba(245, 240, 232, 0.9);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--yellow), #f2b705);
+            color: var(--dark);
+            box-shadow: 0 8px 20px rgba(232, 168, 32, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(232, 168, 32, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--yellow);
+            border: 2px solid var(--yellow);
+        }
+
+        .btn-secondary:hover {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(232, 168, 32, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            background: rgba(27, 42, 94, 0.2);
+            border-radius: 20px;
+            margin: 40px auto;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, var(--yellow), var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(232, 168, 32, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--yellow);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 15px 40px rgba(232, 168, 32, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--yellow);
+        }
+
+        .service-card p {
+            color: rgba(245, 240, 232, 0.8);
+            font-size: 0.95rem;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            group: 'portfolio';
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h3 {
+            color: var(--yellow);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-overlay p {
+            color: var(--off-white);
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--yellow), var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-content p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: rgba(245, 240, 232, 0.9);
+            line-height: 1.8;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(232, 168, 32, 0.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--yellow), var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .contact-method {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(232, 168, 32, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover {
+            transform: translateY(-5px);
+            border-color: var(--yellow);
+            box-shadow: 0 10px 30px rgba(232, 168, 32, 0.2);
+        }
+
+        .contact-method h3 {
+            color: var(--yellow);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .contact-method a {
+            color: var(--off-white);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-method a:hover {
+            color: var(--yellow);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(17, 24, 39, 0.8);
+            border-top: 2px solid var(--yellow);
+            padding: 40px;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        footer p {
+            color: rgba(245, 240, 232, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content .tagline {
+                font-size: 1.2rem;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                🐱 Cats Studios
+            </a>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#services">Serviços</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#about">Sobre</a>
+                <a href="#contact">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Design Psico Digital</h1>
+            <div class="tagline">Criado para Inspirar</div>
+            <p>
+                Transformamos sua marca em uma experiência visual que conecta com seu público através de design estratégico, 
+                identidade visual impactante e análise profunda do comportamento do consumidor.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/5569984834242?text=Oi%20Catarina!%20Quero%20conhecer%20seus%20serviços" class="btn btn-primary" target="_blank">
+                    💬 Contatar via WhatsApp
+                </a>
+                <a href="https://instagram.com/cats.studiodesign" class="btn btn-secondary" target="_blank">
+                    📱 Instagram
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="assets/Prancheta_3.jpg" alt="Cats Studios Portfolio">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🎨</div>
+                <h3>Identidade Visual</h3>
+                <p>Desenvolvimento completo de marca, logo design, paleta de cores e guia de estilo.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📱</div>
+                <h3>Design Digital</h3>
+                <p>Criação de conteúdo para redes sociais, posts, stories e campanhas visuais.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧠</div>
+                <h3>Estratégia Psicológica</h3>
+                <p>Análise comportamental do público para maximizar impacto e engajamento.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎬</div>
+                <h3>Editoriais & Campanhas</h3>
+                <p>Conceituação e execução de campanhas visuais para diversos segmentos de mercado.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🖼️</div>
+                <h3>IA e Design</h3>
+                <p>Integração de inteligência artificial na geração de imagens e conceitos visuais.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💼</div>
+                <h3>Consultoria em Branding</h3>
+                <p>Posicionamento estratégico da marca no mercado e análise de concorrência.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="assets/Prancheta_1.jpg" alt="The Les - Paleta de Cores">
+                <div class="portfolio-overlay">
+                    <h3>The Last of Us</h3>
+                    <p>Estudo de paleta de cores cinematográfica</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="assets/Prancheta_2.jpg" alt="Color Analysis">
+                <div class="portfolio-overlay">
+                    <h3>Análise Cromática</h3>
+                    <p>Estudo de paletas naturais e comportamento visual</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="assets/Prancheta_4.jpg" alt="Blue Tone">
+                <div class="portfolio-overlay">
+                    <h3>Paleta Cinza Azulado</h3>
+                    <p>Tons profissionais para branding corporativo</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="assets/Prancheta_5.jpg" alt="Warm Tones">
+                <div class="portfolio-overlay">
+                    <h3>Tons Quentes</h3>
+                    <p>Paleta para conteúdo emocional e aproximativo</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="assets/Capa.jpg" alt="Editorial Design">
+                <div class="portfolio-overlay">
+                    <h3>Design Editorial</h3>
+                    <p>Conceito visual para publicações</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="assets/Prancheta_1.png" alt="The Les Character Design">
+                <div class="portfolio-overlay">
+                    <h3>Character Design</h3>
+                    <p>Personagem inspirado em gaming e cinema</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>Sobre Catarina Furtado</h2>
+            <p>
+                Sou designer criativa com foco em estratégia de marketing e análise psicológica do comportamento do consumidor. 
+                Trabalho com marcas que querem se conectar genuinamente com seu público.
+            </p>
+            <p>
+                Minha abordagem combina design visual de alta qualidade, estratégia de marketing ROI-orientada e compreensão 
+                profunda da psicologia do consumidor. Cada projeto é uma oportunidade de criar uma experiência visual memorável.
+            </p>
+            <p>
+                <strong>Especialidades:</strong> Identidade Visual, Design Digital, Estratégia de Branding, Design Psicológico, 
+                Geração de Imagens com IA, Editoriais e Campanhas Visuais.
+            </p>
+            <div class="cta-buttons" style="margin-top: 30px;">
+                <a href="mailto:Catarinafmoreira84@gmail.com" class="btn btn-secondary">
+                    ✉️ Enviar Email
+                </a>
+            </div>
+        </div>
+        <div class="about-image">
+            <img src="assets/Prancheta_3.png" alt="Catarina Furtado - Creative Director">
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Vamos Trabalhar Juntos?</h2>
+        <div class="contact-methods">
+            <div class="contact-method">
+                <h3>💬 WhatsApp</h3>
+                <a href="https://wa.me/5569984834242" target="_blank">
+                    +55 69 98483-4242
+                </a>
+            </div>
+            <div class="contact-method">
+                <h3>✉️ Email</h3>
+                <a href="mailto:Catarinafmoreira84@gmail.com">
+                    Catarinafmoreira84@gmail.com
+                </a>
+            </div>
+            <div class="contact-method">
+                <h3>📱 Instagram</h3>
+                <a href="https://instagram.com/cats.studiodesign" target="_blank">
+                    @cats.studiodesign
+                </a>
+            </div>
+            <div class="contact-method">
+                <h3>👤 Instagram Pessoal</h3>
+                <a href="https://instagram.com/acatarinadesigner" target="_blank">
+                    @acatarinadesigner
+                </a>
+            </div>
+        </div>
+        
+        <h3 style="color: var(--yellow); margin-top: 40px;">Baseado em Cacoal, Rondônia - Brasil 🇧🇷</h3>
+        <p style="margin-top: 20px; color: rgba(245, 240, 232, 0.8);">
+            Design Psico Digital | Identidade Visual | Estratégia de Marketing | Branding Psicológico
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Cats Studios. Design Psico Digital. Todos os direitos reservados. | Criado com 🔥 e criatividade</p>
+        <p>Catarina Furtado | Creative Director | Cacoal, RO - Brasil</p>
+    </footer>
+</body>
+</html>
